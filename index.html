@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A provider-neutral prototype for turning a software prompt into editable project files."
+    />
+    <title>PromptForge — Build from a prompt</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="PromptForge home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>promptforge</span>
+      </a>
+      <div class="topbar-meta">
+        <span class="prototype-badge">PROTOTYPE · NO LIVE AI</span>
+        <span class="avatar" aria-label="Local demo">D</span>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <aside class="prompt-panel">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR WORKSPACE</div>
+        <h1>Build something<br />from an idea.</h1>
+        <p class="intro">
+          Describe what you want to make. PromptForge will scaffold an editable
+          starter project and show it live.
+        </p>
+
+        <label class="field-label" for="prompt">WHAT ARE WE MAKING?</label>
+        <textarea
+          id="prompt"
+          rows="7"
+          placeholder="A friendly habit tracker with a weekly progress view..."
+        >A friendly habit tracker with a weekly progress view</textarea>
+        <div class="prompt-hint"><span>✦</span> Be specific about the look and features</div>
+
+        <button id="build-button" class="build-button" type="button">
+          <span aria-hidden="true">✦</span>
+          <span>Build starter</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p id="build-status" class="build-status" aria-live="polite">
+          Local demo only — no prompt is sent anywhere.
+        </p>
+
+        <div class="prompt-divider"></div>
+        <div class="steps-heading">HOW IT WORKS <span>01 — 03</span></div>
+        <ol class="steps">
+          <li class="step active"><span>1</span><div><strong>Describe</strong><small>Tell us your idea</small></div></li>
+          <li class="step active"><span>2</span><div><strong>Scaffold</strong><small>Get editable starter files</small></div></li>
+          <li class="step active"><span>3</span><div><strong>Preview</strong><small>See changes as you edit</small></div></li>
+        </ol>
+      </aside>
+
+      <section class="project-panel" aria-label="Generated project">
+        <div class="project-toolbar">
+          <div class="project-name"><span class="folder-icon" aria-hidden="true">▰</span> my-first-project <span class="branch">main</span></div>
+          <div class="project-actions">
+            <span class="ready-indicator"><span></span> Ready</span>
+            <button id="reset-button" class="reset-button" type="button">Reset demo</button>
+          </div>
+        </div>
+
+        <div class="workspace">
+          <section class="editor-panel" aria-label="Code editor">
+            <div class="panel-heading">
+              <div class="panel-title"><span class="code-icon" aria-hidden="true">&lt;/&gt;</span> Code</div>
+              <span class="edit-label">EDITABLE</span>
+            </div>
+            <div id="file-tabs" class="file-tabs" role="tablist" aria-label="Project files"></div>
+            <label class="visually-hidden" for="code-editor">Edit selected project file</label>
+            <textarea id="code-editor" class="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+            <div class="editor-footer"><span id="file-info">index.html</span><span>Changes preview instantly</span></div>
+          </section>
+
+          <section class="preview-panel" aria-label="Live preview">
+            <div class="panel-heading">
+              <div class="panel-title"><span class="preview-icon" aria-hidden="true">◉</span> Live preview</div>
+              <span class="live-label"><span></span> LIVE</span>
+            </div>
+            <div class="preview-address"><span>◉</span> localhost / preview <button id="refresh-button" type="button" aria-label="Refresh preview">↻</button></div>
+            <iframe id="preview" title="Generated app live preview" sandbox="allow-scripts"></iframe>
+            <div class="preview-footer"><span>Starter generated locally</span><span class="viewport-label">Desktop</span></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="page-footer">
+      <span>PromptForge <span class="footer-separator">/</span> A local prototype</span>
+      <span>Nothing is saved or sent to a server</span>
+    </footer>
+  </body>
+</html>
